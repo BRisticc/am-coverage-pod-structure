@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AM Coverage + Marketing POD — Profitable Media</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:#f0f3f8;
+  background-image:radial-gradient(#d4dae6 1px,transparent 1px);
+  background-size:24px 24px;
+  color:#1e293b;
+  min-height:100vh;
+}
+.page{max-width:1180px;margin:0 auto;padding:40px 24px 80px}
+
+/* ── Page label ─────────────────────────── */
+.page-label{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:36px;
+}
+.page-label h1{font-size:15px;font-weight:700;color:#0f172a;letter-spacing:-.2px}
+.page-label .meta{font-size:11.5px;color:#94a3b8}
+
+/* ── Diagram frame ──────────────────────── */
+.dframe{
+  background:#fff;
+  border:1px solid #dde3ed;
+  border-radius:16px;
+  margin-bottom:24px;
+  overflow:hidden;
+  box-shadow:0 1px 4px rgba(0,0,0,.05),0 6px 20px rgba(0,0,0,.05);
+}
+.dframe-bar{
+  padding:11px 18px;
+  background:#fafbfc;
+  border-bottom:1px solid #edf0f5;
+  display:flex;align-items:center;gap:6px;
+}
+.dframe-bar .dot{width:9px;height:9px;border-radius:50%}
+.dframe-bar .title{font-size:12px;font-weight:600;color:#64748b;margin-left:4px}
+.dframe-bar .num{margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#b0bac8}
+.dframe-body{padding:40px 28px 44px;position:relative}
+
+/* ── Connector SVG overlay ──────────────── */
+.conn-svg{
+  position:absolute;top:0;left:0;
+  width:100%;height:100%;
+  pointer-events:none;overflow:visible;
+}
+
+/* ── Node ───────────────────────────────── */
+.node{
+  border-radius:10px;border:1.5px solid #e4e9f0;
+  background:#fff;overflow:hidden;
+  box-shadow:0 1px 3px rgba(0,0,0,.06),0 3px 10px rgba(0,0,0,.04);
+  transition:box-shadow .15s ease;
+}
+.node:hover{box-shadow:0 4px 18px rgba(0,0,0,.1)}
+.n-strip{height:4px;width:100%}
+.n-inner{padding:12px 14px}
+.n-eye{font-size:9.5px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:#94a3b8;margin-bottom:3px}
+.n-title{font-size:13.5px;font-weight:800;color:#0f172a;margin-bottom:7px;line-height:1.25}
+.n-person{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 10px;border-radius:20px;
+  font-size:11px;font-weight:700;margin-bottom:6px
+}
+.n-note{font-size:11.5px;color:#64748b;line-height:1.55;margin-top:5px}
+.n-pills{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.n-pills span{
+  padding:2px 8px;border-radius:4px;font-size:10.5px;font-weight:600;
+  background:#f1f5f9;color:#475569;border:1px solid #e2e8f0;
+}
+
+/* Node themes */
+.n-blue   .n-strip{background:#3b82f6}.n-blue   .n-person{background:#eff6ff;color:#1e40af}
+.n-blue   .n-pills span{background:#eff6ff;color:#2563eb;border-color:#bfdbfe}
+.n-violet .n-strip{background:#8b5cf6}.n-violet .n-person{background:#f5f3ff;color:#6d28d9}
+.n-violet .n-pills span{background:#f5f3ff;color:#7c3aed;border-color:#ddd6fe}
+.n-indigo .n-strip{background:#6366f1}.n-indigo .n-person{background:#eef2ff;color:#4338ca}
+.n-indigo .n-pills span{background:#eef2ff;color:#4f46e5;border-color:#c7d2fe}
+.n-purple .n-strip{background:#7c3aed}.n-purple .n-person{background:#f5f3ff;color:#6d28d9}
+.n-green  .n-strip{background:#22c55e}.n-green  .n-person{background:#f0fdf4;color:#15803d}
+.n-green  .n-pills span{background:#f0fdf4;color:#16a34a;border-color:#bbf7d0}
+.n-orange .n-strip{background:#f97316}.n-orange .n-person{background:#fff7ed;color:#c2410c}
+.n-orange .n-pills span{background:#fff7ed;color:#ea580c;border-color:#fed7aa}
+.n-slate  .n-strip{background:#94a3b8}.n-slate  .n-person{background:#f8fafc;color:#475569}
+.n-slate  .n-pills span{background:#f8fafc;color:#64748b;border-color:#e2e8f0}
+
+/* ── Org chart layout ───────────────────── */
+.org{display:flex;flex-direction:column;align-items:center}
+.org-root{
+  padding:12px 36px;background:#0f172a;border-radius:9px;
+  color:#fff;font-size:13.5px;font-weight:800;letter-spacing:-.1px;
+  box-shadow:0 3px 10px rgba(15,23,42,.28)
+}
+.org-spacer{height:56px}       /* room for bezier lines */
+.org-sub-spacer{height:44px}   /* pod3 → marketing pod */
+.org-pods{
+  display:flex;align-items:flex-start;
+  justify-content:center;width:100%;max-width:1080px;gap:20px
+}
+.org-col{display:flex;flex-direction:column;align-items:center;flex:1;max-width:320px}
+.org-col--wide{flex:1.45;max-width:420px}
+
+/* ── Marketing POD box ──────────────────── */
+.mkt-box{
+  width:100%;
+  background:linear-gradient(155deg,#faf5ff,#f3efff);
+  border:1.5px dashed #a78bfa;border-radius:13px;
+  padding:18px 14px;position:relative
+}
+.mkt-crown{
+  position:absolute;top:-11px;left:14px;
+  background:#7c3aed;color:#fff;
+  font-size:9.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;
+  padding:2px 11px;border-radius:20px
+}
+.mkt-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+
+/* ── Legend ─────────────────────────────── */
+.legend{
+  padding:13px 20px;background:#fafbfc;border-top:1px solid #edf0f5;
+  display:flex;flex-wrap:wrap;gap:16px
+}
+.leg{display:flex;align-items:center;gap:6px;font-size:11px;color:#64748b}
+.leg-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+
+/* ── Workflow (Diagram 2) ────────────────── */
+.wf{display:flex;flex-direction:column;gap:0}
+.wf-row{
+  display:grid;grid-template-columns:44px 1fr 260px;
+  gap:20px;align-items:flex-start;
+  padding:20px 0;border-bottom:1px solid #f1f5f9;
+  position:relative
+}
+.wf-row:last-child{border-bottom:none}
+.wf-num{
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;color:#fff;flex-shrink:0;margin-top:2px
+}
+.wf-main .wf-role{font-size:14px;font-weight:800;color:#0f172a;margin-bottom:5px}
+.wf-main .wf-desc{font-size:12.5px;color:#475569;line-height:1.65;max-width:520px}
+.wf-outputs{display:flex;flex-direction:column;gap:6px;padding-top:2px}
+.wf-out{
+  padding:7px 11px;border-radius:7px;
+  font-size:11.5px;font-weight:600;line-height:1.4;border:1px solid
+}
+
+/* wf step colors */
+.s-green  .wf-num{background:#22c55e}
+.s-blue   .wf-num{background:#3b82f6}
+.s-orange .wf-num{background:#f97316}
+.s-slate  .wf-num{background:#94a3b8}
+.s-indigo .wf-num{background:#6366f1}
+.s-green  .wf-out{background:#f0fdf4;border-color:#bbf7d0;color:#166534}
+.s-blue   .wf-out{background:#eff6ff;border-color:#bfdbfe;color:#1e40af}
+.s-orange .wf-out{background:#fff7ed;border-color:#fed7aa;color:#9a3412}
+.s-slate  .wf-out{background:#f8fafc;border-color:#e2e8f0;color:#475569}
+.s-indigo .wf-out{background:#eef2ff;border-color:#c7d2fe;color:#3730a3}
+
+/* connector arrow between steps */
+.wf-row-arrow{
+  position:absolute;left:22px;bottom:-12px;z-index:3;
+  width:0;height:0;
+  border-left:6px solid transparent;border-right:6px solid transparent;
+  border-top:8px solid #e2e8f0;
+}
+
+/* ── Decision (Diagram 3) ────────────────── */
+.dec-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:start}
+.dec-vs{
+  display:flex;align-items:center;justify-content:center;
+  padding:64px 14px 0;
+  font-size:12px;font-weight:800;color:#cbd5e1;letter-spacing:1px;
+}
+.dec-opt .do-hdr{
+  display:flex;align-items:center;gap:10px;margin-bottom:14px
+}
+.do-badge{
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:800;color:#fff;flex-shrink:0
+}
+.do-a .do-badge{background:#0284c7}
+.do-b .do-badge{background:#7c3aed}
+.do-hdr .dh-title{font-size:14.5px;font-weight:800;color:#0f172a}
+.do-hdr .dh-sub{font-size:11.5px;color:#64748b;margin-top:2px}
+.do-assigns{display:flex;flex-direction:column;gap:9px;margin-bottom:12px}
+.do-assign{
+  background:#f8fafc;border:1.5px solid #e4e9f0;border-radius:9px;
+  padding:10px 13px;display:flex;align-items:flex-start;gap:9px
+}
+.do-assign .arr{font-size:14px;color:#94a3b8;flex-shrink:0;margin-top:2px}
+.do-assign .txt{font-size:12.5px;color:#334155;line-height:1.55}
+.do-assign .txt strong{color:#0f172a}
+.do-verdict{padding:10px 13px;border-radius:9px;font-size:12px;color:#334155;line-height:1.6}
+.do-a .do-verdict{background:#eff6ff;border:1px solid #bfdbfe}
+.do-b .do-verdict{background:#f5f3ff;border:1px solid #ddd6fe}
+
+/* callout bar */
+.callout-bar{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px
+}
+.cb{
+  padding:14px 18px;border-radius:0 9px 9px 0;background:#fff;
+}
+.cb--red  {border:1.5px solid #fecaca;border-left:4px solid #ef4444}
+.cb--teal {border:1.5px solid #a7f3d0;border-left:4px solid #10b981}
+.cb .cb-label{font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px}
+.cb--red  .cb-label{color:#ef4444}
+.cb--teal .cb-label{color:#10b981}
+.cb p{font-size:12.5px;color:#334155;line-height:1.65;font-style:italic}
+.cb p strong{font-style:normal;color:#0f172a}
+
+/* badges */
+.badge{
+  display:inline-block;padding:2px 8px;border-radius:4px;
+  font-size:10px;font-weight:700;letter-spacing:.3px
+}
+.badge-green{background:#dcfce7;color:#15803d;border:1px solid #bbf7d0}
+.badge-amber{background:#fef3c7;color:#92400e;border:1px solid #fde68a}
+.badge-new  {background:#ede9fe;color:#6d28d9;border:1px solid #ddd6fe}
+
+/* responsive */
+@media(max-width:900px){
+  .org-pods{flex-direction:column;align-items:center}
+  .org-col,.org-col--wide{max-width:100%;width:100%}
+  .dec-grid{grid-template-columns:1fr}
+  .dec-vs{display:none}
+  .callout-bar{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .wf-row{grid-template-columns:44px 1fr}
+  .wf-outputs{display:none}
+  .mkt-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="page-label">
+    <h1>AM Coverage + Marketing POD Structure · Profitable Media</h1>
+    <span class="meta">Internal · May 2026</span>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!--  DIAGRAM 1 · CLIENT POD OWNERSHIP + MARKETING POD -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <div class="dframe">
+    <div class="dframe-bar">
+      <div class="dot" style="background:#3b82f6"></div>
+      <div class="dot" style="background:#8b5cf6"></div>
+      <div class="dot" style="background:#6366f1"></div>
+      <span class="title">Client Pod Ownership + Marketing POD Internal Structure</span>
+      <span class="num">01 / 03</span>
+    </div>
+
+    <div class="dframe-body" id="d1-wrap">
+      <svg class="conn-svg" id="d1-svg"></svg>
+
+      <div class="org">
+
+        <!-- Root -->
+        <div class="org-root" id="d1-root">Profitable Media</div>
+        <div class="org-spacer"></div>
+
+        <!-- Three pod columns -->
+        <div class="org-pods">
+
+          <!-- Pod 01 · Svetle -->
+          <div class="org-col">
+            <div class="node n-blue" id="d1-p1" style="width:100%">
+              <div class="n-strip"></div>
+              <div class="n-inner">
+                <div class="n-eye">Pod 01</div>
+                <div class="n-title">Svetle</div>
+                <div class="n-person">👤 Alisa</div>
+                <span class="badge badge-green" style="display:inline-block;margin-bottom:6px">✓ Confirmed — No Change</span>
+                <div class="n-note">Existing AM ownership.<br>Stable — no action required.</div>
+                <div class="n-pills"><span>Account Management</span><span>Client Comms</span><span>Delivery</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pod 02 · Kendago -->
+          <div class="org-col">
+            <div class="node n-violet" id="d1-p2" style="width:100%">
+              <div class="n-strip"></div>
+              <div class="n-inner">
+                <div class="n-eye">Pod 02</div>
+                <div class="n-title">Kendago</div>
+                <div class="n-person">👤 Laura</div>
+                <span class="badge badge-green" style="display:inline-block;margin-bottom:6px">★ Recommended — Option A</span>
+                <div class="n-note">CRO · Web-Dev · PurpleFire background. Near-identical to Jesus-style scope. Strong PM delivery mentality.</div>
+                <div class="n-pills"><span>CRO Delivery</span><span>Web-Dev PM</span><span>Technical AM</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pod 03 · PDS / JM + Marketing POD -->
+          <div class="org-col org-col--wide">
+            <div class="node n-indigo" id="d1-p3" style="width:100%">
+              <div class="n-strip"></div>
+              <div class="n-inner">
+                <div class="n-eye">Pod 03 + Marketing POD</div>
+                <div class="n-title">PDS / Jennifer Maker</div>
+                <div class="n-person">👤 Maria</div>
+                <span class="badge badge-green" style="display:inline-block;margin-bottom:6px">★ Recommended — Option A</span>
+                <div class="n-note">"Marketing Robee" — vendor management, structured execution, and full POD leadership.</div>
+                <div class="n-pills"><span>AM + POD Manager</span><span>Vendor Coordination</span><span>Marketing Delivery</span></div>
+              </div>
+            </div>
+
+            <!-- Sub-spacer for connector line -->
+            <div class="org-sub-spacer"></div>
+
+            <!-- Marketing POD box -->
+            <div class="mkt-box" id="d1-pod">
+              <div class="mkt-crown">Marketing POD</div>
+              <div class="mkt-grid">
+
+                <div class="node n-purple" id="d1-r1">
+                  <div class="n-strip"></div>
+                  <div class="n-inner">
+                    <div class="n-eye">POD Manager / AM</div>
+                    <div class="n-title" style="font-size:12px">AM / POD Lead</div>
+                    <div class="n-person" style="font-size:11px">Maria</div>
+                    <div class="n-note" style="font-size:11px">Client comms · scope · timelines · team coordination · delivery accountability</div>
+                  </div>
+                </div>
+
+                <div class="node n-green" id="d1-r2">
+                  <div class="n-strip"></div>
+                  <div class="n-inner">
+                    <div class="n-eye">Strategy</div>
+                    <div class="n-title" style="font-size:12px">Growth Marketer</div>
+                    <div class="n-person" style="font-size:11px;background:#dcfce7;color:#166534">New Hire</div>
+                    <div class="n-note" style="font-size:11px">Offer strategy · funnel design · DRM copy · positioning · growth diagnosis</div>
+                  </div>
+                </div>
+
+                <div class="node n-orange" id="d1-r3">
+                  <div class="n-strip"></div>
+                  <div class="n-inner">
+                    <div class="n-eye">Technical</div>
+                    <div class="n-title" style="font-size:12px">GHL / Funnel Builder</div>
+                    <div class="n-person" style="font-size:11px;background:#ffedd5;color:#c2410c">New Hire</div>
+                    <div class="n-note" style="font-size:11px">GHL setup · funnels · automations · CRM flows · membership builds</div>
+                  </div>
+                </div>
+
+                <div class="node n-slate" id="d1-r4">
+                  <div class="n-strip"></div>
+                  <div class="n-inner">
+                    <div class="n-eye">Support Layer</div>
+                    <div class="n-title" style="font-size:12px">Designers / Devs</div>
+                    <div class="n-person" style="font-size:11px">On Demand</div>
+                    <div class="n-note" style="font-size:11px">Design · dev · SEO · paid media · external vendors · SMEs</div>
+                  </div>
+                </div>
+
+              </div>
+            </div><!-- /mkt-box -->
+          </div><!-- /pod-col wide -->
+
+        </div><!-- /org-pods -->
+      </div><!-- /org -->
+    </div><!-- /dframe-body -->
+
+    <div class="legend">
+      <div class="leg"><div class="leg-dot" style="background:#3b82f6"></div>Account Management</div>
+      <div class="leg"><div class="leg-dot" style="background:#7c3aed"></div>Marketing POD</div>
+      <div class="leg"><div class="leg-dot" style="background:#22c55e"></div>Growth / Strategy</div>
+      <div class="leg"><div class="leg-dot" style="background:#f97316"></div>Technical Execution</div>
+      <div class="leg"><div class="leg-dot" style="background:#94a3b8"></div>Support Layer</div>
+      <div class="leg"><span style="color:#a78bfa;font-size:13px;margin-right:2px">- - -</span> Sub-tree connection</div>
+    </div>
+  </div><!-- /dframe 1 -->
+
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!--  DIAGRAM 2 · DELIVERY WORKFLOW                    -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <div class="dframe">
+    <div class="dframe-bar">
+      <div class="dot" style="background:#22c55e"></div>
+      <div class="dot" style="background:#3b82f6"></div>
+      <div class="dot" style="background:#f97316"></div>
+      <span class="title">Delivery Workflow · How Work Flows Through the POD</span>
+      <span class="num">02 / 03</span>
+    </div>
+    <div class="dframe-body" style="padding:28px 32px">
+
+      <div class="wf">
+
+        <div class="wf-row s-green">
+          <div class="wf-num">1</div>
+          <div class="wf-main">
+            <div class="wf-role">Growth Marketer — Strategy &amp; Brief</div>
+            <div class="wf-desc">Owns the thinking layer. Diagnoses growth problems, designs the offer, architects the funnel, writes direct-response copy, and defines positioning. Nothing gets built until this is done.</div>
+          </div>
+          <div class="wf-outputs">
+            <div class="wf-out">Offer brief &amp; strategy doc</div>
+            <div class="wf-out">Funnel architecture</div>
+            <div class="wf-out">DRM copy &amp; messaging guide</div>
+          </div>
+          <div class="wf-row-arrow"></div>
+        </div>
+
+        <div class="wf-row s-blue">
+          <div class="wf-num">2</div>
+          <div class="wf-main">
+            <div class="wf-role">AM / POD Manager — Plan &amp; Scope</div>
+            <div class="wf-desc">Translates the strategy into a scoped execution plan. Aligns the client on scope and timeline, assigns work to the right people, sets accountability, and protects the team from scope creep.</div>
+          </div>
+          <div class="wf-outputs">
+            <div class="wf-out">Execution plan &amp; timeline</div>
+            <div class="wf-out">Client scope confirmation</div>
+            <div class="wf-out">Task assignments</div>
+          </div>
+          <div class="wf-row-arrow"></div>
+        </div>
+
+        <div class="wf-row s-orange">
+          <div class="wf-num">3</div>
+          <div class="wf-main">
+            <div class="wf-role">GHL / Funnel Builder — Build &amp; Implement</div>
+            <div class="wf-desc">Builds everything technical. GHL pipelines, funnel pages, automation flows, CRM workflows, and membership infrastructure — strictly per the growth strategist's spec and the PM's execution plan.</div>
+          </div>
+          <div class="wf-outputs">
+            <div class="wf-out">Live funnel &amp; pages</div>
+            <div class="wf-out">GHL automation flows</div>
+            <div class="wf-out">CRM &amp; membership setup</div>
+          </div>
+          <div class="wf-row-arrow"></div>
+        </div>
+
+        <div class="wf-row s-slate">
+          <div class="wf-num">4</div>
+          <div class="wf-main">
+            <div class="wf-role">Designers / Devs / SMEs — Support Tasks</div>
+            <div class="wf-desc">Execute specialist support tasks as routed by the POD Manager. Creative, complex dev, paid media, SEO. Project-basis, on demand. They do not own delivery accountability — the AM does.</div>
+          </div>
+          <div class="wf-outputs">
+            <div class="wf-out">Design &amp; creative assets</div>
+            <div class="wf-out">Complex dev tasks</div>
+            <div class="wf-out">Specialist SME deliverables</div>
+          </div>
+          <div class="wf-row-arrow"></div>
+        </div>
+
+        <div class="wf-row s-indigo" style="border-bottom:none">
+          <div class="wf-num">5</div>
+          <div class="wf-main">
+            <div class="wf-role">AM / POD Manager → Client — QA &amp; Close</div>
+            <div class="wf-desc">QAs all output, manages the feedback loop, reports back to the client, and closes the delivery cycle. The AM is the single client-facing voice throughout. Cycle then repeats from Step 1 or 2.</div>
+          </div>
+          <div class="wf-outputs">
+            <div class="wf-out">Client delivery report</div>
+            <div class="wf-out">QA sign-off</div>
+            <div class="wf-out">Next sprint brief</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div><!-- /dframe 2 -->
+
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!--  DIAGRAM 3 · DECISION + KEY PRINCIPLES            -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <div class="dframe">
+    <div class="dframe-bar">
+      <div class="dot" style="background:#0284c7"></div>
+      <div class="dot" style="background:#7c3aed"></div>
+      <span class="title">AM Assignment Decision + Key Principles</span>
+      <span class="num">03 / 03</span>
+    </div>
+    <div class="dframe-body" style="padding:32px">
+
+      <div class="dec-grid">
+
+        <!-- Option A -->
+        <div class="dec-opt do-a">
+          <div class="do-hdr">
+            <div class="do-badge">A</div>
+            <div>
+              <div class="dh-title">Option A — Recommended</div>
+              <div class="dh-sub">Laura → Kendago &nbsp;·&nbsp; Maria → PDS / JM + Marketing POD</div>
+            </div>
+          </div>
+          <div class="do-assigns">
+            <div class="do-assign">
+              <span class="arr">→</span>
+              <div class="txt"><strong>Laura → Kendago.</strong> PurpleFire · CRO · web-dev background. Near-identical to Jesus-style project scope. Strong PM delivery mentality with minimal ramp-up.</div>
+            </div>
+            <div class="do-assign">
+              <span class="arr">→</span>
+              <div class="txt"><strong>Maria → PDS / JM + POD Manager.</strong> Vendor coordination, structured delivery, marketing execution ownership — the natural path to "marketing Robee."</div>
+            </div>
+          </div>
+          <div class="do-verdict"><strong>Best if:</strong> We want Maria to grow into the Marketing POD Manager seat long-term, and Laura to fill the Kendago delivery gap immediately without a ramp-up period.</div>
+        </div>
+
+        <div class="dec-vs">VS</div>
+
+        <!-- Option B -->
+        <div class="dec-opt do-b">
+          <div class="do-hdr">
+            <div class="do-badge">B</div>
+            <div>
+              <div class="dh-title">Option B — Alternative</div>
+              <div class="dh-sub">Maria → Kendago &nbsp;·&nbsp; Laura → PDS / JM + Marketing POD</div>
+            </div>
+          </div>
+          <div class="do-assigns">
+            <div class="do-assign">
+              <span class="arr">→</span>
+              <div class="txt"><strong>Maria → Kendago.</strong> Existing technical knowledge maps well to Kendago's structured demands. Leverages her execution mindset in a technical client context from day one.</div>
+            </div>
+            <div class="do-assign">
+              <span class="arr">→</span>
+              <div class="txt"><strong>Laura → PDS / JM + Marketing POD.</strong> PM and delivery backbone becomes the operational core of structured POD delivery — similar to how she worked at PurpleFire.</div>
+            </div>
+          </div>
+          <div class="do-verdict"><strong>Best if:</strong> Maria's knowledge is a stronger match for Kendago's immediate technical demands and we are confident in Laura's ability to manage POD delivery independently.</div>
+        </div>
+
+      </div>
+
+      <!-- Principle callouts -->
+      <div class="callout-bar">
+        <div class="cb cb--red">
+          <div class="cb-label">⚠ Risk Warning</div>
+          <p>"Do not hire a hands-on marketer as the AM. A hands-on marketer can own offer, funnel, and copy strategy — but if they cannot manage clients and delivery, <strong>we hit the same management bottleneck in 60 days.</strong>"</p>
+        </div>
+        <div class="cb cb--teal">
+          <div class="cb-label">✓ Recommended Model</div>
+          <p>"Best structure: <strong>AM / POD Manager + Growth Marketer + GHL Builder.</strong> Management, strategy, and execution — without expecting one person to be Dylan + Gabriel + Robee in a single seat."</p>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /dframe 3 -->
+
+
+  <div style="text-align:center;font-size:11px;color:#94a3b8;padding-top:4px">
+    Profitable Media · Internal Use Only · AM Coverage &amp; Hiring Review · May 2026
+  </div>
+
+</div><!-- /page -->
+
+<script>
+// ── Bezier connector lines ────────────────────────────────────────────────
+
+function pos(el, wrap) {
+  const e = el.getBoundingClientRect();
+  const w = wrap.getBoundingClientRect();
+  return {
+    cx: e.left - w.left + e.width  / 2,
+    cy: e.top  - w.top  + e.height / 2,
+    tx: e.left - w.left + e.width  / 2,   // top-center x
+    ty: e.top  - w.top,                    // top y
+    bx: e.left - w.left + e.width  / 2,   // bottom-center x
+    by: e.bottom - w.top,                  // bottom y
+  };
+}
+
+function makePath(x1,y1,x2,y2){
+  const d = y2-y1;
+  return `M${x1} ${y1} C${x1} ${y1+d*.55},${x2} ${y2-d*.55},${x2} ${y2}`;
+}
+
+function addPath(svg, d, stroke, width, dashed){
+  const p = document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('d',d);
+  p.setAttribute('fill','none');
+  p.setAttribute('stroke',stroke);
+  p.setAttribute('stroke-width',width);
+  if(dashed) p.setAttribute('stroke-dasharray','6 4');
+  svg.appendChild(p);
+}
+
+function addArrow(svg, x, y, color){
+  const s=5;
+  const pl=document.createElementNS('http://www.w3.org/2000/svg','polygon');
+  pl.setAttribute('points',`${x},${y} ${x-s},${y-s*1.7} ${x+s},${y-s*1.7}`);
+  pl.setAttribute('fill',color);
+  svg.appendChild(pl);
+}
+
+function drawD1(){
+  const svg  = document.getElementById('d1-svg');
+  const wrap = document.getElementById('d1-wrap');
+  if(!svg||!wrap) return;
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+
+  const LINE = '#c4cdd9';
+  const ids  = ['d1-p1','d1-p2','d1-p3'];
+  const root = document.getElementById('d1-root');
+  const pod  = document.getElementById('d1-pod');
+  const p3   = document.getElementById('d1-p3');
+
+  const r = pos(root, wrap);
+
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if(!el) return;
+    const p = pos(el, wrap);
+    addPath(svg, makePath(r.bx, r.by, p.tx, p.ty), LINE, 2, false);
+    addArrow(svg, p.tx, p.ty, LINE);
+  });
+
+  // Pod3 → Marketing POD (dashed purple)
+  if(p3 && pod){
+    const pp = pos(p3,  wrap);
+    const mp = pos(pod, wrap);
+    addPath(svg, makePath(pp.bx, pp.by, mp.tx, mp.ty), '#a78bfa', 2, true);
+    addArrow(svg, mp.tx, mp.ty, '#a78bfa');
+  }
+}
+
+let raf;
+function redraw(){
+  cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(drawD1);
+}
+
+window.addEventListener('load', () => setTimeout(drawD1, 80));
+window.addEventListener('resize', redraw);
+</script>
+</body>
+</html>
